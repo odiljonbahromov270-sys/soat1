@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA // Alkimyo va Soatsozlik Ustaxonasi</title>
+    <style>
+        /* =========================================================
+           1. RENESSANS VA STIMPANK DIZAYN O'ZGARUVCHILARI
+           ========================================================= */
+        :root {
+            --bg-obsidian: #0d0a08;
+            --bg-wood: #18110c;
+            --panel-bg: rgba(24, 17, 12, 0.88);
+            --gold-light: #f6d365;
+            --gold-main: #d4af37;
+            --gold-dark: #8a661b;
+            --amber-glow: rgba(245, 166, 35, 0.35);
+            --parchment: #f4e8d1;
+            --parchment-dark: #dcc7a1;
+            --ink: #2b1d0e;
+            --text-light: #f2e6d0;
+            --text-muted: #a69175;
+            --border-brass: rgba(212, 175, 55, 0.45);
+            --font-serif: Georgia, 'Times New Roman', Times, serif;
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Orqa fon tishli g'ildiraklar va sham yorug'i */
+        #bg-clockwork {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .candle-vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 40%, transparent 25%, rgba(5, 3, 2, 0.88) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           2. ASOSIY KONTEYNER VA YUQORI PANEL
+           ========================================================= */
+        .workshop-shell {
+            position: relative;
+            z-index: 10;
+            max-width: 1440px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            gap: 1rem;
+        }
+
+        .top-banner {
+            background: linear-gradient(180deg, rgba(36, 25, 17, 0.95), rgba(20, 14, 9, 0.95));
+            border: 2px solid var(--gold-dark);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.75), inset 0 0 15px rgba(212, 175, 55, 0.15);
+            border-radius: 14px;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .emblem {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .emblem-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #3a2714, #140d07);
+            box-shadow: 0 0 15px var(--amber-glow);
+            font-size: 1.4rem;
+        }
+
+        .emblem-text h1 {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--gold-light), var(--gold-main), #b8860b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .emblem-text p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Navigatsiya tablari */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tab-btn {
+            background: rgba(15, 10, 7, 0.8);
+            border: 1px solid var(--gold-dark);
+            color: var(--text-muted);
+            padding: 0.65rem 1.1rem;
+            border-radius: 8px;
+            font-family: var(--font-serif);
+            font-size: 0.92rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--gold-main);
+            color: var(--gold-light);
+            background: rgba(45, 31, 19, 0.8);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #5e4219, #36240c);
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+            box-shadow: 0 0 18px var(--amber-glow);
+        }
+
+        .discovery-counter {
+            background: rgba(12, 8, 5, 0.9);
+            border: 1px solid var(--gold-main);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-family: var(--font-serif);
+            font-size: 0.9rem;
+            color: var(--gold-light);
+        }
+
+        /* =========================================================
+           3. ASOSIY BO'LIMLAR (SECTIONS)
+           ========================================================= */
+        .tab-panel {
+            display: none;
+            flex: 1;
+            animation: fadeIn 0.35s ease;
+        }
+        .tab-panel.active {
+            display: flex;
+            flex-direction: column;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Umumiy oltin tugma */
+        .brass-btn {
+            background: linear-gradient(180deg, #4f3717, #2b1d0b);
+            border: 1px solid var(--gold-main);
+            color: var(--gold-light);
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+        }
+        .brass-btn:hover {
+            background: linear-gradient(180deg, #6e4e22, #3d2a10);
+            box-shadow: 0 0 14px var(--amber-glow);
+            transform: translateY(-1px);
+        }
+        .brass-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* =========================================================
+           4. BO'LIM 1: ALKIMYO REAKTORI VA KITOBI
+           ========================================================= */
+        .alchemy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .brass-card {
+            background: var(--panel-bg);
+            border: 1.5px solid var(--border-brass);
+            border-radius: 14px;
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(10px);
+        }
+
+        .card-header {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: var(--gold-light);
+            border-bottom: 1px solid var(--border-brass);
+            padding-bottom: 0.6rem;
+            margin-bottom: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Kashf etilgan elementlar panjarasi */
+        .elements-pool {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+            gap: 0.6rem;
+            overflow-y: auto;
+            max-height: 540px;
+            padding-right: 4px;
+        }
+        .elements-pool::-webkit-scrollbar { width: 6px; }
+        .elements-pool::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+        .el-vial {
+            background: radial-gradient(circle at 50% 30%, rgba(55, 39, 24, 0.9), rgba(18, 12, 8, 0.95));
+            border: 1px solid var(--gold-dark);
+            border-radius: 10px;
+            padding: 0.65rem 0.4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.35rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .el-vial:hover {
+            border-color: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.25);
+        }
+        .el-vial.new-discovery {
+            animation: vialPulse 1.5s ease;
+            border-color: #ffdf73;
+        }
+        @keyframes vialPulse {
+            0%, 100% { box-shadow: 0 0 5px var(--gold-main); }
+            50% { box-shadow: 0 0 25px #ffdf73; transform: scale(1.06); }
+        }
+        .el-icon {
+            font-size: 1.65rem;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.8));
+        }
+        .el-name {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-light);
+            line-height: 1.2;
+        }
+
+        /* Markaziy Qozon (Cauldron) */
+        .cauldron-stage {
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            background: radial-gradient(circle at 50% 48%, rgba(58, 36, 16, 0.6), rgba(14, 10, 7, 0.95));
+        }
+
+        .slots-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .alchemy-slot {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            border: 2px dashed var(--gold-main);
+            background: rgba(10, 7, 5, 0.75);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: inset 0 0 18px rgba(0,0,0,0.9);
+        }
+        .alchemy-slot.filled {
+            border-style: solid;
+            background: radial-gradient(circle, rgba(84, 56, 24, 0.8), rgba(20, 14, 9, 0.95));
+            box-shadow: 0 0 20px var(--amber-glow);
+        }
+
+        #cauldron-canvas {
+            width: 100%;
+            height: 250px;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .reaction-log {
+            width: 100%;
+            background: rgba(8, 6, 4, 0.85);
+            border: 1px solid var(--border-brass);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            text-align: center;
+            min-height: 68px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .reaction-title {
+            font-family: var(--font-serif);
+            color: var(--gold-light);
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+        .reaction-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Pergament Qog'ozli Alkimyogar Kitobi */
+        .parchment-book {
+            background: linear-gradient(135deg, var(--parchment), var(--parchment-dark));
+            color: var(--ink);
+            border: 3px solid #755324;
+            box-shadow: inset 0 0 35px rgba(102, 68, 24, 0.35), 0 12px 30px rgba(0,0,0,0.7);
+        }
+        .parchment-book .card-header {
+            color: #4a2e11;
+            border-bottom: 1.5px solid rgba(74, 46, 17, 0.35);
+        }
+        .recipe-list {
+            overflow-y: auto;
+            max-height: 540px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            padding-right: 4px;
+        }
+        .recipe-list::-webkit-scrollbar { width: 6px; }
+        .recipe-list::-webkit-scrollbar-thumb { background: #8c622b; border-radius: 3px; }
+
+        .recipe-item {
+            background: rgba(255, 250, 238, 0.55);
+            border: 1px solid rgba(117, 83, 36, 0.3);
+            border-radius: 8px;
+            padding: 0.55rem 0.75rem;
+            font-size: 0.82rem;
+        }
+        .recipe-item.locked {
+            opacity: 0.55;
+            font-style: italic;
+        }
+        .recipe-formula {
+            font-weight: bold;
+            font-family: var(--font-serif);
+            color: #3b220a;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* =========================================================
+           5. BO'LIM 2: SOATSOZLIK MEXANIZMI (CHRONOS ASTROLABE)
+           ========================================================= */
+        .clockwork-layout {
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            gap: 1rem;
+            flex: 1;
+        }
+        .gear-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+        .control-box {
+            background: rgba(12, 8, 5, 0.65);
+            border: 1px solid var(--border-brass);
+            border-radius: 10px;
+            padding: 0.85rem;
+        }
+        .control-box label {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            margin-bottom: 0.45rem;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--gold-main);
+            cursor: pointer;
+        }
+        .gear-canvas-wrap {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--gold-dark);
+            background: radial-gradient(circle at center, #1e1610 0%, #090604 100%);
+            min-height: 520px;
+        }
+        #gear-sim-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+        }
+        .gear-overlay-info {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            right: 1rem;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            font-family: var(--font-serif);
+            font-size: 0.88rem;
+            color: var(--gold-light);
+        }
+
+        /* =========================================================
+           6. BO'LIM 3: YULDUZLAR BASHORATI VA RUNALAR
+           ========================================================= */
+        .oracle-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            flex: 1;
+            justify-content: center;
+        }
+        .oracle-header {
+            text-align: center;
+            max-width: 650px;
+        }
+        .oracle-header h2 {
+            font-family: var(--font-serif);
+            color: var(--gold-light);
+            font-size: 1.5rem;
+            margin-bottom: 0.4rem;
+        }
+        .oracle-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .cards-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            perspective: 1200px;
+        }
+        .tarot-card {
+            width: 230px;
+            height: 340px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+        .tarot-card.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            border: 2px solid var(--gold-main);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.75);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .card-back {
+            background: radial-gradient(circle at center, #332211, #120b06);
+            background-image: repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.06) 0px, rgba(212, 175, 55, 0.06) 2px, transparent 2px, transparent 10px);
+        }
+        .card-back-symbol {
+            width: 90px;
+            height: 90px;
+            border: 2px solid var(--gold-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--gold-light);
+            box-shadow: 0 0 20px var(--amber-glow);
+        }
+        .card-front {
+            background: linear-gradient(160deg, var(--parchment), var(--parchment-dark));
+            color: var(--ink);
+            transform: rotateY(180deg);
+            justify-content: space-between;
+            border: 3px solid #8a661b;
+        }
+        .card-front-pos {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #755324;
+            font-weight: bold;
+        }
+        .card-front-icon {
+            font-size: 3.4rem;
+            margin: 0.5rem 0;
+        }
+        .card-front-title {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #361f08;
+        }
+        .card-front-text {
+            font-size: 0.82rem;
+            line-height: 1.45;
+            color: #4a3016;
+        }
+
+        /* =========================================================
+           7. BO'LIM 4: USTAXONA MUHITI (AMBIENT SOUND MIXER)
+           ========================================================= */
+        .mixer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.1rem;
+        }
+        .sound-channel {
+            background: rgba(16, 11, 7, 0.85);
+            border: 1.5px solid var(--border-brass);
+            border-radius: 14px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            transition: border-color 0.25s;
+        }
+        .sound-channel.active-sound {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+        .sound-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sound-title {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: var(--gold-light);
+        }
+
+        /* =========================================================
+           8. RESPONSIVLIK (MOBIL VA PLANSHET)
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .alchemy-grid {
+                grid-template-columns: 1fr;
+            }
+            .clockwork-layout {
+                grid-template-columns: 1fr;
+            }
+            .elements-pool, .recipe-list {
+                max-height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-clockwork"></canvas>
+    <div class="candle-vignette"></div>
+
+    <div class="workshop-shell">
+        <!-- YUQORI SARLAVHA VA NAVIGATSIYA -->
+        <header class="top-banner">
+            <div class="emblem">
+                <div class="emblem-icon">⚗️</div>
+                <div class="emblem-text">
+                    <h1>AURELIA // USTAXONA</h1>
+                    <p>Qadimiy Alkimyo va Soatsozlik San'ati</p>
+                </div>
+            </div>
+
+            <nav class="nav-tabs">
+                <button class="tab-btn active" onclick="openTab('tab-alchemy', this)">⚗️ Alkimyo Reaktori</button>
+                <button class="tab-btn" onclick="openTab('tab-clockwork', this)">⚙️ Soatsozlik Mexanizmi</button>
+                <button class="tab-btn" onclick="openTab('tab-oracle', this)">🔮 Yulduzlar Bashorati</button>
+                <button class="tab-btn" onclick="openTab('tab-sound', this)">🔥 Ustaxona Muhiti</button>
+            </nav>
+
+            <div class="discovery-counter" id="discovery-badge">
+                Kashfiyotlar: 5 / 24
+            </div>
+        </header>
+
+        <!-- =========================================================
+             1-BO'LIM: ALKIMYO REAKTORI VA KITOBI
+             ========================================================= -->
+        <section id="tab-alchemy" class="tab-panel active">
+            <div class="alchemy-grid">
+                <!-- Chap ustun: Elementlar javoni -->
+                <div class="brass-card">
+                    <div class="card-header">
+                        <span>🧪 Elementlar Javoni</span>
+                        <span style="font-size:0.78rem;color:var(--text-muted);">Tanlash uchun bosing</span>
+                    </div>
+                    <div class="elements-pool" id="elements-pool"></div>
+                </div>
+
+                <!-- O'rta ustun: Alkimyo Qozoni -->
+                <div class="brass-card cauldron-stage">
+                    <div class="card-header" style="width:100%;">
+                        <span>🔥 Transmutatsiya Qozoni</span>
+                        <button class="brass-btn" style="padding:0.3rem 0.7rem;font-size:0.75rem;" onclick="clearCauldron()">Tozalash</button>
+                    </div>
+
+                    <div class="slots-row">
+                        <div class="alchemy-slot" id="slot-1" onclick="removeSlot(1)">
+                            <span style="font-size:1.5rem;opacity:0.4;">+</span>
+                            <span style="font-size:0.72rem;color:var(--text-muted);">1-Unsur</span>
+                        </div>
+                        <div style="font-size:1.6rem;color:var(--gold-main);font-family:var(--font-serif);">+</div>
+                        <div class="alchemy-slot" id="slot-2" onclick="removeSlot(2)">
+                            <span style="font-size:1.5rem;opacity:0.4;">+</span>
+                            <span style="font-size:0.72rem;color:var(--text-muted);">2-Unsur</span>
+                        </div>
+                    </div>
+
+                    <canvas id="cauldron-canvas"></canvas>
+
+                    <div class="reaction-log" id="reaction-log">
+                        <div class="reaction-title">Qozon tayyor...</div>
+                        <div class="reaction-desc">Chap tomondan ikkita unsurni tanlang va yangi modda yarating.</div>
+                    </div>
+                </div>
+
+                <!-- O'ng ustun: Alkimyogar Kitobi (Pergament) -->
+                <div class="brass-card parchment-book">
+                    <div class="card-header">
+                        <span>📜 Alkimyogar Kitobi</span>
+                        <button class="brass-btn" style="padding:0.25rem 0.6rem;font-size:0.72rem;" onclick="giveHint()">Maslahat</button>
+                    </div>
+                    <div class="recipe-list" id="recipe-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2-BO'LIM: SOATSOZLIK MEXANIZMI (CHRONOS ASTROLABE)
+             ========================================================= -->
+        <section id="tab-clockwork" class="tab-panel">
+            <div class="clockwork-layout">
+                <div class="brass-card gear-controls">
+                    <div class="card-header">
+                        <span>⚙️ Mexanizm Boshqaruvi</span>
+                    </div>
+
+                    <div class="control-box">
+                        <label for="gear-speed">Soat Mayatnigi Tezligi: <span id="speed-label">1.0x</span></label>
+                        <input type="range" id="gear-speed" min="0" max="3" step="0.1" value="1" oninput="updateGearSpeed(this.value)">
+                    </div>
+
+                    <div class="control-box">
+                        <label for="gear-teeth">Yangi G'ildirak Tishlari: <span id="teeth-label">16</span> ta</label>
+                        <input type="range" id="gear-teeth" min="8" max="32" step="2" value="16" oninput="document.getElementById('teeth-label').textContent = this.value">
+                    </div>
+
+                    <div style="display:flex;flex-direction:column;gap:0.55rem;">
+                        <button class="brass-btn" onclick="reverseClockwork()">⏳ Vaqt Oqimini Teskari Qilish</button>
+                        <button class="brass-btn" id="tick-sound-btn" onclick="toggleClockTick()">🕰️ Soat Chiqillashi: O'CHIQ</button>
+                        <button class="brass-btn" onclick="resetGears()">🔄 Mexanizmni Qayta Tiklash</button>
+                    </div>
+
+                    <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.45;margin-top:auto;">
+                        <b>Yo'riqnoma:</b> O'ng tomondagi chizma maydonining istalgan joyini bosing — mavjud tishli g'ildirakka ulanuvchi yangi oltin yoki mis g'ildirak o'rnatiladi.
+                    </p>
+                </div>
+
+                <div class="gear-canvas-wrap">
+                    <canvas id="gear-sim-canvas"></canvas>
+                    <div class="gear-overlay-info">
+                        <span id="gear-count-text">Faol g'ildiraklar: 4 ta</span>
+                        <span id="time-flow-text">Vaqt oqimi: OLDINGA ➔</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3-BO'LIM: YULDUZLAR BASHORATI VA RUNALAR
+             ========================================================= -->
+        <section id="tab-oracle" class="tab-panel">
+            <div class="oracle-layout">
+                <div class="oracle-header">
+                    <h2>✨ Yulduzlar va Qadimiy Runalar Bashorati</h2>
+                    <p>Diqqatingizni bir savolga jamlang va uchta muqaddas kartani oching. Har bir karta o'tmish, bugun va kelajak sirlarini ochib beradi.</p>
+                </div>
+
+                <div class="cards-row" id="oracle-cards-row">
+                    <!-- JS orqali 3 ta 3D karta yaratiladi -->
+                </div>
+
+                <button class="brass-btn" style="padding:0.8rem 1.8rem;font-size:1rem;" onclick="shuffleOracleCards()">
+                    🔮 Kartalarni Qayta Aralashtirish
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4-BO'LIM: USTAXONA MUHITI (AMBIENT SOUND MIXER)
+             ========================================================= -->
+        <section id="tab-sound" class="tab-panel">
+            <div class="brass-card" style="flex:1;">
+                <div class="card-header">
+                    <span>🎶 Jonli Ustaxona Tovushlari Sintezatori (Web Audio API)</span>
+                    <button class="brass-btn" onclick="stopAllAmbient()">Barchasini O'chirish</button>
+                </div>
+                <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1.2rem;">
+                    Hech qanday tashqi audio fayllarsiz, real vaqt rejimida matematik algoritmlar orqali yaratiluvchi tabiiy va mexanik tovushlarni aralashtiring:
+                </p>
+
+                <div class="mixer-grid">
+                    <div class="sound-channel" id="ch-fire">
+                        <div class="sound-top">
+                            <div class="sound-title">🔥 Kamin Olovi</div>
+                            <span id="vol-fire-txt" style="color:var(--gold-light);font-size:0.85rem;">0%</span>
+                        </div>
+                        <p style="font-size:0.78rem;color:var(--text-muted);">O'tinlarning mayin chirsillashi va issiq olov shiviri.</p>
+                        <input type="range" min="0" max="100" value="0" oninput="setAmbientVolume('fire', this.value)">
+                    </div>
+
+                    <div class="sound-channel" id="ch-rain">
+                        <div class="sound-top">
+                            <div class="sound-title">🌧️ Deraza Ortidagi Yomg'ir</div>
+                            <span id="vol-rain-txt" style="color:var(--gold-light);font-size:0.85rem;">0%</span>
+                        </div>
+                        <p style="font-size:0.78rem;color:var(--text-muted);">Tungi ustaxona tomiga urilayotgan mayin yomg'ir tomchilari.</p>
+                        <input type="range" min="0" max="100" value="0" oninput="setAmbientVolume('rain', this.value)">
+                    </div>
+
+                    <div class="sound-channel" id="ch-clock">
+                        <div class="sound-top">
+                            <div class="sound-title">🕰️ Katta Minora Soati</div>
+                            <span id="vol-clock-txt" style="color:var(--gold-light);font-size:0.85rem;">0%</span>
+                        </div>
+                        <p style="font-size:0.78rem;color:var(--text-muted);">Qadimiy mayatnikli soatning bir maromdagi chiqillashi.</p>
+                        <input type="range" min="0" max="100" value="0" oninput="setAmbientVolume('clock', this.value)">
+                    </div>
+
+                    <div class="sound-channel" id="ch-cauldron">
+                        <div class="sound-top">
+                            <div class="sound-title">⚗️ Qaynab Turgan Qozon</div>
+                            <span id="vol-cauldron-txt" style="color:var(--gold-light);font-size:0.85rem;">0%</span>
+                        </div>
+                        <p style="font-size:0.78rem;color:var(--text-muted);">Sehrli eliksir pufakchalarining sokin qaynashi.</p>
+                        <input type="range" min="0" max="100" value="0" oninput="setAmbientVolume('cauldron', this.value)">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. WEB AUDIO API — MEXANIK VA ALKIMYO TOVUSHLARI
+           ========================================================= */
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function ensureAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playEffect(type) {
+            try {
+                ensureAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'bubble') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    const startFreq = 260 + Math.random() * 180;
+                    osc.frequency.setValueAtTime(startFreq, now);
+                    osc.frequency.exponentialRampToValueAtTime(startFreq * 2.1, now + 0.12);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else if (type === 'discover') {
+                    // Oltin qo'ng'iroqcha akkordi
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+                        gain.gain.setValueAtTime(0.14, now + idx * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.65);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.07);
+                        osc.stop(now + idx * 0.07 + 0.65);
+                    });
+                } else if (type === 'tick') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'wood' === type ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(920, now);
+                    osc.frequency.exponentialRampToValueAtTime(180, now + 0.035);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.035);
+                } else if (type === 'card') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(380, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.18);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
+                }
+            } catch (e) {}
+        }
+
+        /* =========================================================
+           2. TABLARNI BOSHQARISH
+           ========================================================= */
+        function openTab(tabId, btnEl) {
+            playEffect('bubble');
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btnEl) btnEl.classList.add('active');
+
+            if (tabId === 'tab-clockwork') resizeGearCanvas();
+            if (tabId === 'tab-alchemy') resizeCauldronCanvas();
+        }
+
+        /* =========================================================
+           3. ORQA FON TISHLI G'ILDIRAKLARI (BG CANVAS)
+           ========================================================= */
+        const bgCanvas = document.getElementById('bg-clockwork');
+        const bgCtx = bgCanvas.getContext('2d');
+        let bgW, bgH;
+
+        function resizeBgCanvas() {
+            bgW = bgCanvas.width = window.innerWidth;
+            bgH = bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeBgCanvas);
+        resizeBgCanvas();
+
+        const bgGears = [
+            { x: 0.1, y: 0.15, r: 160, teeth: 24, speed: 0.002, angle: 0 },
+            { x: 0.9, y: 0.2, r: 210, teeth: 30, speed: -0.0015, angle: 0.5 },
+            { x: 0.85, y: 0.88, r: 180, teeth: 26, speed: 0.0018, angle: 1.1 },
+            { x: 0.12, y: 0.85, r: 140, teeth: 20, speed: -0.0022, angle: 2.0 }
+        ];
+
+        function drawGearShape(ctx, cx, cy, outerR, innerR, teeth, angle, strokeStyle, fillStyle) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(angle);
+
+            ctx.beginPath();
+            const step = (Math.PI * 2) / teeth;
+            for (let i = 0; i < teeth; i++) {
+                const a1 = i * step;
+                const a2 = a1 + step * 0.25;
+                const a3 = a1 + step * 0.5;
+                const a4 = a1 + step * 0.75;
+
+                const rBase = outerR - 10;
+                if (i === 0) ctx.moveTo(Math.cos(a1) * rBase, Math.sin(a1) * rBase);
+                else ctx.lineTo(Math.cos(a1) * rBase, Math.sin(a1) * rBase);
+
+                ctx.lineTo(Math.cos(a2) * outerR, Math.sin(a2) * outerR);
+                ctx.lineTo(Math.cos(a3) * outerR, Math.sin(a3) * outerR);
+                ctx.lineTo(Math.cos(a4) * rBase, Math.sin(a4) * rBase);
+            }
+            ctx.closePath();
+            if (fillStyle) {
+                ctx.fillStyle = fillStyle;
+                ctx.fill();
+            }
+            ctx.strokeStyle = strokeStyle;
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            // Ichki halqa va spiklar
+            ctx.beginPath();
+            ctx.arc(0, 0, innerR, 0, Math.PI * 2);
+            ctx.stroke();
+
+            for (let s = 0; s < 4; s++) {
+                const sa = (s * Math.PI) / 2;
+                ctx.beginPath();
+                ctx.moveTo(Math.cos(sa) * 12, Math.sin(sa) * 12);
+                ctx.lineTo(Math.cos(sa) * innerR, Math.sin(sa) * innerR);
+                ctx.stroke();
+            }
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 10, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.restore();
+        }
+
+        function animateBgGears() {
+            bgCtx.clearRect(0, 0, bgW, bgH);
+            bgGears.forEach(g => {
+                g.angle += g.speed;
+                drawGearShape(bgCtx, g.x * bgW, g.y * bgH, g.r, g.r * 0.65, g.teeth, g.angle, 'rgba(212, 175, 55, 0.14)', 'rgba(30, 20, 12, 0.25)');
+            });
+            requestAnimationFrame(animateBgGears);
+        }
+        animateBgGears();
+
+        /* =========================================================
+           4. BO'LIM 1: ALKIMYO REAKTORI VA 24 TA ELEMENT
+           ========================================================= */
+        const ALL_ELEMENTS = {
+            olov: { id: 'olov', name: 'Olov', icon: '🔥', desc: 'Boshlang\'ich harorat va energiya unsuri.' },
+            suv: { id: 'suv', name: 'Suv', icon: '💧', desc: 'Hayotbaxsh oquvchanlik va poklik manbai.' },
+            havo: { id: 'havo', name: 'Havo', icon: '🌬️', desc: 'Ko\'rinmas shamol va erkinlik nafasi.' },
+            tuproq: { id: 'tuproq', name: 'Tuproq', icon: '🪨', desc: 'Mustahkamlik va yer qa\'ri asosi.' },
+            efir: { id: 'efir', name: 'Efir', icon: '✨', desc: 'Yulduzlardan keluvchi beshinchi ilohiy unsur.' },
+
+            bug: { id: 'bug', name: 'Bug\'', icon: '♨️', desc: 'Issiq olov va suv uchrashuvidan tug\'ilgan kuch.' },
+            lava: { id: 'lava', name: 'Lava', icon: '🌋', desc: 'Yer qa\'ridagi erigan olovli tosh.' },
+            loy: { id: 'loy', name: 'Loy', icon: '🟤', desc: 'Suv va tuproq birikmasidan hosil bo\'lgan shakl.' },
+            chang: { id: 'chang', name: 'Chang', icon: '🌪️', desc: 'Shamol uchirgan mayda zarrachalar.' },
+            chaqmoq: { id: 'chaqmoq', name: 'Chaqmoq', icon: '⚡', desc: 'Osmon olovi va efir uchquni.' },
+            obsidian: { id: 'obsidian', name: 'Obsidian', icon: '🖤', desc: 'Lavaning tez sovishidan hosil bo\'lgan qora shisha.' },
+            tosh: { id: 'tosh', name: 'Tosh', icon: '🪨', desc: 'Shamol va bosim ostida qotgan qoya.' },
+            shisha: { id: 'shisha', name: 'Shisha', icon: '🔮', desc: 'Olov ta\'sirida shaffoflashgan qum va chang.' },
+            gisht: { id: 'gisht', name: 'G\'isht', icon: '🧱', desc: 'Olovda pishirilgan mustahkam loy.' },
+            bulut: { id: 'bulut', name: 'Bulut', icon: '☁️', desc: 'Osmonga ko\'tarilgan bug\' to\'plami.' },
+            yomgir: { id: 'yomgir', name: 'Yomg\'ir', icon: '🌧️', desc: 'Bulutlardan yerga yog\'uvchi obi-hayot.' },
+            osimlik: { id: 'osimlik', name: 'O\'simlik', icon: '🌿', desc: 'Yomg\'ir va tuproqdan unib chiqqan ilk hayot.' },
+            metall: { id: 'metall', name: 'Metall', icon: '⚙️', desc: 'Tosh va olovdan eritib olingan ma\'dan.' },
+            soat: { id: 'soat', name: 'Soat Mexanizmi', icon: '🕰️', desc: 'Metall va chaqmoq quvvati bilan yuruvchi vaqt asbobi.' },
+            qum_soat: { id: 'qum_soat', name: 'Qum Soat', icon: '⏳', desc: 'Shisha va changdan yasalgan vaqt o\'lchagich.' },
+            oltin: { id: 'oltin', name: 'Sof Oltin', icon: '🪙', desc: 'Metall va quyosh efiridan yaratilgan qimmatbaho ma\'dan.' },
+            eliksir: { id: 'eliksir', name: 'Hayot Eliksiri', icon: '🧪', desc: 'O\'simlik va efirdan tayyorlangan shifobaxsh damlama.' },
+            yulduz: { id: 'yulduz', name: 'Yulduz Nuri', icon: '🌟', desc: 'Olov va efirning koinotdagi yog\'dusi.' },
+            falsafa_toshi: { id: 'falsafa_toshi', name: 'Falsafa Toshi', icon: '💎', desc: 'ALKIMYONING OLIY CHO\'QQISI! Oltin va Eliksir birlashmasi.' }
+        };
+
+        const RECIPES = [
+            { a: 'olov', b: 'suv', res: 'bug' },
+            { a: 'olov', b: 'tuproq', res: 'lava' },
+            { a: 'suv', b: 'tuproq', res: 'loy' },
+            { a: 'havo', b: 'tuproq', res: 'chang' },
+            { a: 'olov', b: 'efir', res: 'chaqmoq' },
+            { a: 'lava', b: 'suv', res: 'obsidian' },
+            { a: 'lava', b: 'havo', res: 'tosh' },
+            { a: 'olov', b: 'chang', res: 'shisha' },
+            { a: 'olov', b: 'loy', res: 'gisht' },
+            { a: 'bug', b: 'havo', res: 'bulut' },
+            { a: 'bulut', b: 'suv', res: 'yomgir' },
+            { a: 'yomgir', b: 'tuproq', res: 'osimlik' },
+            { a: 'olov', b: 'tosh', res: 'metall' },
+            { a: 'metall', b: 'chaqmoq', res: 'soat' },
+            { a: 'shisha', b: 'chang', res: 'qum_soat' },
+            { a: 'metall', b: 'efir', res: 'oltin' },
+            { a: 'osimlik', b: 'efir', res: 'eliksir' },
+            { a: 'chaqmoq', b: 'bulut', res: 'yulduz' },
+            { a: 'oltin', b: 'eliksir', res: 'falsafa_toshi' }
+        ];
+
+        let discovered = new Set(['olov', 'suv', 'havo', 'tuproq', 'efir']);
+        let slot1 = null;
+        let slot2 = null;
+        let lastCreatedId = null;
+
+        function renderAlchemyUI() {
+            const totalCount = Object.keys(ALL_ELEMENTS).length;
+            document.getElementById('discovery-badge').textContent = `Kashfiyotlar: ${discovered.size} / ${totalCount}`;
+
+            // Elementlar javoni
+            const pool = document.getElementById('elements-pool');
+            pool.innerHTML = '';
+            discovered.forEach(id => {
+                const el = ALL_ELEMENTS[id];
+                const div = document.createElement('div');
+                div.className = 'el-vial' + (id === lastCreatedId ? ' new-discovery' : '');
+                div.innerHTML = `<span class="el-icon">${el.icon}</span><span class="el-name">${el.name}</span>`;
+                div.title = el.desc;
+                div.onclick = () => selectElement(id);
+                pool.appendChild(div);
+            });
+
+            // Retseptlar kitobi
+            const rList = document.getElementById('recipe-list');
+            rList.innerHTML = '';
+            RECIPES.forEach(r => {
+                const isUnlocked = discovered.has(r.res);
+                const elA = ALL_ELEMENTS[r.a];
+                const elB = ALL_ELEMENTS[r.b];
+                const elRes = ALL_ELEMENTS[r.res];
+                const item = document.createElement('div');
+                item.className = 'recipe-item' + (isUnlocked ? '' : ' locked');
+
+                if (isUnlocked) {
+                    item.innerHTML = `
+                        <div class="recipe-formula">
+                            <span>${elA.icon} ${elA.name} + ${elB.icon} ${elB.name}</span>
+                            <span>= ${elRes.icon} ${elRes.name}</span>
+                        </div>
+                        <div style="font-size:0.75rem;margin-top:3px;">${elRes.desc}</div>
+                    `;
+                } else {
+                    item.innerHTML = `
+                        <div class="recipe-formula">
+                            <span>❓ Noma'lum birikma</span>
+                            <span>🔒 Kashf etilmagan</span>
+                        </div>
+                    `;
+                }
+                rList.appendChild(item);
+            });
+        }
+
+        function updateSlotsUI() {
+            const s1 = document.getElementById('slot-1');
+            const s2 = document.getElementById('slot-2');
+
+            if (slot1) {
+                const el = ALL_ELEMENTS[slot1];
+                s1.classList.add('filled');
+                s1.innerHTML = `<span style="font-size:2rem;">${el.icon}</span><span style="font-size:0.78rem;color:var(--gold-light);">${el.name}</span>`;
+            } else {
+                s1.classList.remove('filled');
+                s1.innerHTML = `<span style="font-size:1.5rem;opacity:0.4;">+</span><span style="font-size:0.72rem;color:var(--text-muted);">1-Unsur</span>`;
+            }
+
+            if (slot2) {
+                const el = ALL_ELEMENTS[slot2];
+                s2.classList.add('filled');
+                s2.innerHTML = `<span style="font-size:2rem;">${el.icon}</span><span style="font-size:0.78rem;color:var(--gold-light);">${el.name}</span>`;
+            } else {
+                s2.classList.remove('filled');
+                s2.innerHTML = `<span style="font-size:1.5rem;opacity:0.4;">+</span><span style="font-size:0.72rem;color:var(--text-muted);">2-Unsur</span>`;
+            }
+        }
+
+        function selectElement(id) {
+            playEffect('bubble');
+            if (!slot1) {
+                slot1 = id;
+            } else if (!slot2) {
+                slot2 = id;
+            } else {
+                slot1 = id;
+                slot2 = null;
+            }
+            updateSlotsUI();
+
+            if (slot1 && slot2) {
+                setTimeout(attemptTransmutation, 220);
+            }
+        }
+
+        function removeSlot(num) {
+            if (num === 1) slot1 = null;
+            if (num === 2) slot2 = null;
+            updateSlotsUI();
+            playEffect('bubble');
+        }
+
+        function clearCauldron() {
+            slot1 = null;
+            slot2 = null;
+            updateSlotsUI();
+            document.getElementById('reaction-log').innerHTML = `
+                <div class="reaction-title">Qozon tozalandi</div>
+                <div class="reaction-desc">Yangi tajriba uchun unsurlarni tanlang.</div>
+            `;
+        }
+
+        function attemptTransmutation() {
+            const match = RECIPES.find(r => (r.a === slot1 && r.b === slot2) || (r.a === slot2 && r.b === slot1));
+            const logBox = document.getElementById('reaction-log');
+
+            if (match) {
+                const resEl = ALL_ELEMENTS[match.res];
+                const isNew = !discovered.has(match.res);
+                discovered.add(match.res);
+                lastCreatedId = match.res;
+
+                spawnCauldronBurst('#ffd700');
+                playEffect('discover');
+
+                logBox.innerHTML = `
+                    <div class="reaction-title">${isNew ? '✨ YANGI KASHFIYOT: ' : '⚗️ HOSIL BO\'LDI: '} ${resEl.icon} ${resEl.name.toUpperCase()}</div>
+                    <div class="reaction-desc">${resEl.desc}</div>
+                `;
+                renderAlchemyUI();
+            } else {
+                spawnCauldronBurst('#7a6552');
+                logBox.innerHTML = `
+                    <div class="reaction-title" style="color:#d98a5f;">Reaksiya sodir bo'lmadi</div>
+                    <div class="reaction-desc">Bu ikki unsur o'zaro birikmadi. Boshqa juftlikni sinab ko'ring!</div>
+                `;
+            }
+
+            setTimeout(() => {
+                slot1 = null;
+                slot2 = null;
+                updateSlotsUI();
+            }, 600);
+        }
+
+        function giveHint() {
+            const undiscovered = RECIPES.filter(r => !discovered.has(r.res) && discovered.has(r.a) && discovered.has(r.b));
+            const logBox = document.getElementById('reaction-log');
+            if (undiscovered.length > 0) {
+                const pick = undiscovered[Math.floor(Math.random() * undiscovered.length)];
+                const a = ALL_ELEMENTS[pick.a];
+                const b = ALL_ELEMENTS[pick.b];
+                logBox.innerHTML = `
+                    <div class="reaction-title">📜 Qadimiy Qo'lyozma Maslahati:</div>
+                    <div class="reaction-desc"><b>${a.icon} ${a.name}</b> va <b>${b.icon} ${b.name}</b> unsurlarini birlashtirib ko'ring!</div>
+                `;
+                playEffect('bubble');
+            } else {
+                logBox.innerHTML = `
+                    <div class="reaction-title">🏆 Tabriklaymiz, Buyuk Alkimyogar!</div>
+                    <div class="reaction-desc">Barcha mavjud unsurlar kashf etib bo'lindi!</div>
+                `;
+            }
+        }
+
+        renderAlchemyUI();
+
+        /* Qozon Canvas Animatsiyasi (Pufakchalar va Uchqunlar) */
+        const cCanvas = document.getElementById('cauldron-canvas');
+        const cCtx = cCanvas.getContext('2d');
+        let cW, cH;
+        let cauldronParticles = [];
+
+        function resizeCauldronCanvas() {
+            const rect = cCanvas.getBoundingClientRect();
+            cW = cCanvas.width = rect.width || 350;
+            cH = cCanvas.height = 250;
+        }
+        window.addEventListener('resize', resizeCauldronCanvas);
+        resizeCauldronCanvas();
+
+        function spawnCauldronBurst(color) {
+            for (let i = 0; i < 32; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = Math.random() * 3.5 + 1;
+                cauldronParticles.push({
+                    x: cW / 2,
+                    y: cH * 0.52,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 1.5,
+                    r: Math.random() * 4 + 2,
+                    life: 1,
+                    color
+                });
+            }
+        }
+
+        function animateCauldron() {
+            if (document.getElementById('tab-alchemy').classList.contains('active')) {
+                cCtx.clearRect(0, 0, cW, cH);
+                const cx = cW / 2;
+                const cy = cH * 0.56;
+
+                // Olov nuri
+                const glow = cCtx.createRadialGradient(cx, cy + 35, 10, cx, cy + 35, 95);
+                glow.addColorStop(0, 'rgba(255, 120, 20, 0.45)');
+                glow.addColorStop(1, 'transparent');
+                cCtx.fillStyle = glow;
+                cCtx.beginPath();
+                cCtx.arc(cx, cy + 35, 95, 0, Math.PI * 2);
+                cCtx.fill();
+
+                // Qozon tanasi (Mis/Obsidian)
+                cCtx.fillStyle = '#1c140e';
+                cCtx.strokeStyle = '#d4af37';
+                cCtx.lineWidth = 3;
+                cCtx.beginPath();
+                cCtx.arc(cx, cy, 58, 0, Math.PI, false);
+                cCtx.closePath();
+                cCtx.fill();
+                cCtx.stroke();
+
+                // Qozon og'zi va qaynab turgan oltin suyuqlik
+                cCtx.fillStyle = '#e09f24';
+                cCtx.beginPath();
+                cCtx.ellipse(cx, cy, 58, 13, 0, 0, Math.PI * 2);
+                cCtx.fill();
+                cCtx.stroke();
+
+                // Doimiy ko'tariluvchi pufakchalar
+                if (Math.random() < 0.25) {
+                    cauldronParticles.push({
+                        x: cx + (Math.random() - 0.5) * 70,
+                        y: cy - 4,
+                        vx: (Math.random() - 0.5) * 0.6,
+                        vy: -Math.random() * 1.4 - 0.5,
+                        r: Math.random() * 3.5 + 1.5,
+                        life: 1,
+                        color: '#f6d365'
+                    });
+                }
+
+                for (let i = cauldronParticles.length - 1; i >= 0; i--) {
+                    const p = cauldronParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life -= 0.018;
+                    if (p.life <= 0) {
+                        cauldronParticles.splice(i, 1);
+                        continue;
+                    }
+                    cCtx.globalAlpha = p.life;
+                    cCtx.fillStyle = p.color;
+                    cCtx.beginPath();
+                    cCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    cCtx.fill();
+                    cCtx.globalAlpha = 1;
+                }
+            }
+            requestAnimationFrame(animateCauldron);
+        }
+        animateCauldron();
+
+        /* =========================================================
+           5. BO'LIM 2: SOATSOZLIK MEXANIZMI SIMULYATORI
+           ========================================================= */
+        const gCanvas = document.getElementById('gear-sim-canvas');
+        const gCtx = gCanvas.getContext('2d');
+        let gW, gH;
+        let simGears = [];
+        let gearSpeedMult = 1;
+        let timeDirection = 1;
+        let tickSoundOn = false;
+        let tickAccumulator = 0;
+
+        function resizeGearCanvas() {
+            const rect = gCanvas.parentElement.getBoundingClientRect();
+            gW = gCanvas.width = rect.width || 700;
+            gH = gCanvas.height = rect.height || 520;
+            if (simGears.length === 0) initDefaultGears();
+        }
+        window.addEventListener('resize', resizeGearCanvas);
+
+        function initDefaultGears() {
+            const cx = (gW || 700) / 2;
+            const cy = (gH || 520) / 2;
+            simGears = [
+                { x: cx, y: cy, teeth: 24, radius: 72, speed: 0.015, angle: 0, color: '#d4af37' },
+                { x: cx + 114, y: cy, teeth: 14, radius: 42, speed: -0.015 * (24 / 14), angle: 0.2, color: '#b87333' },
+                { x: cx - 126, y: cy, teeth: 18, radius: 54, speed: -0.015 * (24 / 18), angle: 0.4, color: '#e6be8a' },
+                { x: cx, y: cy - 120, teeth: 16, radius: 48, speed: -0.015 * (24 / 16), angle: 0.1, color: '#cd7f32' }
+            ];
+            updateGearCountUI();
+        }
+
+        function updateGearCountUI() {
+            document.getElementById('gear-count-text').textContent = `Faol g'ildiraklar: ${simGears.length} ta`;
+        }
+
+        function updateGearSpeed(val) {
+            gearSpeedMult = parseFloat(val);
+            document.getElementById('speed-label').textContent = gearSpeedMult.toFixed(1) + 'x';
+        }
+
+        function reverseClockwork() {
+            timeDirection *= -1;
+            document.getElementById('time-flow-text').textContent =
+                timeDirection === 1 ? 'Vaqt oqimi: OLDINGA ➔' : 'Vaqt oqimi: ORQAGA ⬅';
+            playEffect('tick');
+        }
+
+        function toggleClockTick() {
+            tickSoundOn = !tickSoundOn;
+            const btn = document.getElementById('tick-sound-btn');
+            btn.textContent = `🕰️ Soat Chiqillashi: ${tickSoundOn ? 'YOQ' : "O'CHIQ"}`;
+            if (tickSoundOn) ensureAudio();
+        }
+
+        function resetGears() {
+            simGears = [];
+            initDefaultGears();
+            playEffect('bubble');
+        }
+
+        gCanvas.addEventListener('click', (e) => {
+            const rect = gCanvas.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+
+            // Eng yaqin g'ildirakni topish va unga tishli ulash
+            let nearest = simGears[0];
+            let minDist = Infinity;
+            simGears.forEach(g => {
+                const d = Math.hypot(mx - g.x, my - g.y);
+                if (d < minDist) {
+                    minDist = d;
+                    nearest = g;
+                }
+            });
+
+            const newTeeth = parseInt(document.getElementById('teeth-label').textContent);
+            const newRadius = newTeeth * 3;
+            const ang = Math.atan2(my - nearest.y, mx - nearest.x);
+            const distSum = nearest.radius + newRadius - 6;
+
+            const nx = nearest.x + Math.cos(ang) * distSum;
+            const ny = nearest.y + Math.sin(ang) * distSum;
+
+            // Tishlar nisbatiga ko'ra teskari yo'nalishda aylanish tezligi
+            const newSpeed = -nearest.speed * (nearest.teeth / newTeeth);
+            const metals = ['#d4af37', '#b87333', '#e5c158', '#cd7f32'];
+            const color = metals[simGears.length % metals.length];
+
+            simGears.push({
+                x: nx,
+                y: ny,
+                teeth: newTeeth,
+                radius: newRadius,
+                speed: newSpeed,
+                angle: 0,
+                color
+            });
+
+            updateGearCountUI();
+            playEffect('tick');
+        });
+
+        function renderClockwork() {
+            if (document.getElementById('tab-clockwork').classList.contains('active')) {
+                gCtx.clearRect(0, 0, gW, gH);
+
+                // Astrolabe fon chizmalari (Geometrik doiralar)
+                const cx = gW / 2;
+                const cy = gH / 2;
+                gCtx.strokeStyle = 'rgba(212, 175, 55, 0.14)';
+                gCtx.lineWidth = 1;
+                [120, 200, 280].forEach(r => {
+                    gCtx.beginPath();
+                    gCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                    gCtx.stroke();
+                });
+
+                // Har bir g'ildirakni aylantirish va chizish
+                simGears.forEach(g => {
+                    g.angle += g.speed * gearSpeedMult * timeDirection;
+                    drawGearShape(gCtx, g.x, g.y, g.radius, g.radius * 0.62, g.teeth, g.angle, g.color, 'rgba(35, 24, 14, 0.85)');
+                });
+
+                // Mayatnik tovushi
+                if (tickSoundOn && gearSpeedMult > 0) {
+                    tickAccumulator += 0.016 * gearSpeedMult;
+                    if (tickAccumulator >= 0.65) {
+                        tickAccumulator = 0;
+                        playEffect('tick');
+                    }
+                }
+            }
+            requestAnimationFrame(renderClockwork);
+        }
+        renderClockwork();
+
+        /* =========================================================
+           6. BO'LIM 3: YULDUZLAR BASHORATI VA RUNALAR
+           ========================================================= */
+        const ORACLE_DECK = [
+            { icon: '☀️', title: 'Oltin Quyosh', text: 'Yangi boshlagan ishingizda kutilmagan yorug\'lik va muvaffaqiyat eshiklari ochiladi.' },
+            { icon: '⏳', title: 'Qum Soat', text: 'Sabr va aniqlik — sizning eng kuchli qurolingiz. Har bir daqiqadan unumli foydalaning.' },
+            { icon: '⚗️', title: 'Alkimyogar Qozoni', text: 'Oddiy ko\'ringan g\'oyalarni birlashtirib, noyob natija yaratish vaqti keldi.' },
+            { icon: '🦉', title: 'Tungi Boyo\'g\'li', text: 'Yashirin bilimlar va ichki sezgingizga ishoning, javob o\'zingizning ichingizda.' },
+            { icon: '🧭', title: 'Yulduzli Kompas', text: 'Yo\'nalishingiz to\'g\'ri. Uzoq safar yoki yangi bilimlar sizni yuksaklikka olib chiqadi.' },
+            { icon: '🔑', title: 'Mis Kalit', text: 'Uzoq vaqtdan beri yopiq turgan muammoning oddiy va oqilona yechimi topiladi.' },
+            { icon: '🌙', title: 'Kumush Hilol', text: 'Sokinlik va mulohaza davri. Katta qadam tashlashdan oldin kuch to\'plang.' }
+        ];
+
+        function shuffleOracleCards() {
+            playEffect('card');
+            const row = document.getElementById('oracle-cards-row');
+            row.innerHTML = '';
+
+            const shuffled = [...ORACLE_DECK].sort(() => Math.random() - 0.5).slice(0, 3);
+            const positions = ['I. O\'TMISH IZI', 'II. HOZIRGI LAHZA', 'III. KELAJAK UFQI'];
+
+            shuffled.forEach((card, idx) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'tarot-card';
+                cardEl.innerHTML = `
+                    <div class="card-face card-back">
+                        <div class="card-back-symbol">✦</div>
+                        <div style="margin-top:1rem;font-family:var(--font-serif);color:var(--gold-light);font-size:0.85rem;letter-spacing:1px;">
+                            ${positions[idx]}
+                        </div>
+                        <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.35rem;">Ochish uchun bosing</div>
+                    </div>
+                    <div class="card-face card-front">
+                        <div class="card-front-pos">${positions[idx]}</div>
+                        <div class="card-front-icon">${card.icon}</div>
+                        <div class="card-front-title">${card.title}</div>
+                        <div class="card-front-text">${card.text}</div>
+                    </div>
+                `;
+                cardEl.onclick = () => {
+                    if (!cardEl.classList.contains('flipped')) {
+                        cardEl.classList.add('flipped');
+                        playEffect('discover');
+                    }
+                };
+                row.appendChild(cardEl);
+            });
+        }
+        shuffleOracleCards();
+
+        /* =========================================================
+           7. BO'LIM 4: USTAXONA MUHITI (PROTSESSUAL AUDIO MIXER)
+           ========================================================= */
+        const ambientNodes = {
+            fire: { gain: null, active: false },
+            rain: { gain: null, active: false },
+            clock: { gain: null, active: false, timer: null },
+            cauldron: { gain: null, active: false, timer: null }
+        };
+
+        function createNoiseBuffer() {
+            const bufferSize = audioCtx.sampleRate * 2;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            return buffer;
+        }
+
+        function setAmbientVolume(channel, val) {
+            const vol = parseInt(val) / 100;
+            document.getElementById(`vol-${channel}-txt`).textContent = `${val}%`;
+            const card = document.getElementById(`ch-${channel}`);
+            card.classList.toggle('active-sound', vol > 0);
+
+            ensureAudio();
+
+            if (channel === 'rain') {
+                if (!ambientNodes.rain.gain) {
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = createNoiseBuffer();
+                    noise.loop = true;
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.value = 950;
+                    const gain = audioCtx.createGain();
+                    gain.gain.value = 0;
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    noise.start();
+                    ambientNodes.rain.gain = gain;
+                }
+                ambientNodes.rain.gain.gain.setTargetAtTime(vol * 0.18, audioCtx.currentTime, 0.1);
+            }
+
+            if (channel === 'fire') {
+                if (!ambientNodes.fire.gain) {
+                    const noise = audioCtx.createBufferSource();
+                    noise.buffer = createNoiseBuffer();
+                    noise.loop = true;
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.value = 320;
+                    const gain = audioCtx.createGain();
+                    gain.gain.value = 0;
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    noise.start();
+                    ambientNodes.fire.gain = gain;
+                }
+                ambientNodes.fire.gain.gain.setTargetAtTime(vol * 0.35, audioCtx.currentTime, 0.1);
+            }
+
+            if (channel === 'clock') {
+                ambientNodes.clock.vol = vol;
+                if (vol > 0 && !ambientNodes.clock.timer) {
+                    ambientNodes.clock.timer = setInterval(() => {
+                        if (ambientNodes.clock.vol > 0) {
+                            const osc = audioCtx.createOscillator();
+                            const g = audioCtx.createGain();
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(780, audioCtx.currentTime);
+                            osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.04);
+                            g.gain.setValueAtTime(ambientNodes.clock.vol * 0.12, audioCtx.currentTime);
+                            g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+                            osc.connect(g);
+                            g.connect(audioCtx.destination);
+                            osc.start();
+                            osc.stop(audioCtx.currentTime + 0.04);
+                        }
+                    }, 1000);
+                } else if (vol === 0 && ambientNodes.clock.timer) {
+                    clearInterval(ambientNodes.clock.timer);
+                    ambientNodes.clock.timer = null;
+                }
+            }
+
+            if (channel === 'cauldron') {
+                ambientNodes.cauldron.vol = vol;
+                if (vol > 0 && !ambientNodes.cauldron.timer) {
+                    ambientNodes.cauldron.timer = setInterval(() => {
+                        if (ambientNodes.cauldron.vol > 0 && Math.random() > 0.35) {
+                            const osc = audioCtx.createOscillator();
+                            const g = audioCtx.createGain();
+                            const f = 190 + Math.random() * 160;
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                            osc.frequency.exponentialRampToValueAtTime(f * 1.9, audioCtx.currentTime + 0.14);
+                            g.gain.setValueAtTime(ambientNodes.cauldron.vol * 0.14, audioCtx.currentTime);
+                            g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+                            osc.connect(g);
+                            g.connect(audioCtx.destination);
+                            osc.start();
+                            osc.stop(audioCtx.currentTime + 0.14);
+                        }
+                    }, 380);
+                } else if (vol === 0 && ambientNodes.cauldron.timer) {
+                    clearInterval(ambientNodes.cauldron.timer);
+                    ambientNodes.cauldron.timer = null;
+                }
+            }
+        }
+
+        function stopAllAmbient() {
+            ['fire', 'rain', 'clock', 'cauldron'].forEach(ch => {
+                const slider = document.querySelector(`#ch-${ch} input[type="range"]`);
+                if (slider) slider.value = 0;
+                setAmbientVolume(ch, 0);
+            });
+        }
+    </script>
+</body>
+</html>
